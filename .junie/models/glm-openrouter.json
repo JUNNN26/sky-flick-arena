@@ -1,0 +1,7 @@
+{
+  "id": "z-ai/glm-5.3:free",
+  "baseUrl": "https://openrouter.ai/api/v1/chat/completions",
+  "apiType": "OpenAICompletion",
+  "apiKey": "${OPENROUTER_KEY}",
+  "displayName": "GLM 5.3 Free (OpenRouter)"
+}

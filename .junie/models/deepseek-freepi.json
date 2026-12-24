@@ -1,0 +1,8 @@
+{
+  "id": "deepseek-v4.1-flash",
+  "baseUrl": "https://api.freepi.ai/v1/chat/completions",
+  "apiType": "OpenAICompletion",
+  "apiKey": "${FREEPI_TOKEN}",
+  "displayName": "DeepSeek V4.1 Flash (FreePi)",
+  "extraHeaders": {"x-client-version": "0.6.45", "x-session-id": "cloud9-draftdesk-2026"}
+}

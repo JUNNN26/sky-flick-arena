@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sky Flick Arena — a 60-second cloud-themed aim trainer booth mini game for the Cloud9 x JetBrains Category 3 Event Mini Game." />
+  <title>Sky Flick Arena — 60-Second Aim Trainer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ================= HEADER ================= -->
+    <header class="app-header" role="banner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">☁</span>
+        <div class="brand-text">
+          <h1 class="app-title">Sky Flick Arena</h1>
+          <p class="app-tagline">Flick fast, pop the clouds, dodge the bombs — 60 seconds on the clock.</p>
+        </div>
+      </div>
+      <p class="event-badge" aria-label="Event: Cloud9 x JetBrains Category 3 Event Mini Game">
+        Cloud9 <span aria-hidden="true">×</span> JetBrains · Category 3 Event Mini Game
+      </p>
+    </header>
+
+    <!-- ================= HUD BAR ================= -->
+    <section class="hud-bar" aria-label="Game status">
+      <ul class="hud-stats" role="list">
+        <li class="hud-item">
+          <span class="hud-label" id="label-score">Score</span>
+          <span class="hud-value" id="hud-score" aria-labelledby="label-score" aria-live="polite">0</span>
+        </li>
+        <li class="hud-item">
+          <span class="hud-label" id="label-combo">Combo</span>
+          <span class="hud-value" id="hud-combo" aria-labelledby="label-combo" aria-live="polite">×0</span>
+        </li>
+        <li class="hud-item">
+          <span class="hud-label" id="label-time">Time</span>
+          <span class="hud-value" id="hud-time" aria-labelledby="label-time" aria-live="polite">60.0s</span>
+        </li>
+        <li class="hud-item">
+          <span class="hud-label" id="label-level">Level</span>
+          <span class="hud-value" id="hud-level" aria-labelledby="label-level" aria-live="polite">1</span>
+        </li>
+        <li class="hud-item">
+          <span class="hud-label" id="label-acc">Accuracy</span>
+          <span class="hud-value" id="hud-acc" aria-labelledby="label-acc" aria-live="polite">100%</span>
+        </li>
+      </ul>
+
+      <div class="hud-controls" role="group" aria-label="Game controls">
+        <button
+          type="button"
+          id="btn-pause"
+          class="btn btn-ghost"
+          aria-pressed="false"
+          aria-label="Pause game (Space)"
+          title="Pause / Resume (Space)">
+          Pause
+        </button>
+        <button
+          type="button"
+          id="btn-reset"
+          class="btn btn-ghost"
+          aria-label="Reset game (R)"
+          title="Reset Game (R)">
+          Reset
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= MAIN STAGE ================= -->
+    <main id="stage" class="stage" role="main" aria-label="Sky Flick Arena play area">
+      <canvas
+        id="game"
+        class="game-canvas"
+        width="960"
+        height="540"
+        role="img"
+        aria-label="Game canvas: click the drifting cloud targets and avoid the bombs.">
+        Your browser does not support the HTML canvas element. Please use a modern browser to play Sky Flick Arena.
+      </canvas>
+
+      <!-- ---------- START SCREEN ---------- -->
+      <section
+        id="screen-start"
+        class="overlay overlay-start"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="start-title"
+        aria-describedby="start-howto">
+        <div class="overlay-card">
+          <p class="overlay-kicker">Cloud9 × JetBrains · Category 3</p>
+          <h2 id="start-title" class="overlay-title">Sky Flick Arena</h2>
+          <p class="overlay-subtitle">A 60-second booth aim trainer. Stay light, flick clean.</p>
+
+          <div id="start-howto" class="howto">
+            <h3 class="howto-heading">How to Play</h3>
+            <ul class="howto-list" role="list">
+              <li><span class="dot dot-target" aria-hidden="true"></span> <strong>Click targets</strong> — pop drifting cloud targets as they appear.</li>
+              <li><span class="dot dot-gold" aria-hidden="true"></span> <strong>Gold clouds = +50 points</strong> — rare, fast, and worth the chase.</li>
+              <li><span class="dot dot-bomb" aria-hidden="true"></span> <strong>Avoid bombs = −30 points</strong> — one bad flick breaks your combo.</li>
+              <li><span class="dot dot-time" aria-hidden="true"></span> <strong>60 seconds</strong> — the clock starts the moment you hit Start.</li>
+            </ul>
+            <p class="howto-keys">
+              <kbd>Space</kbd> start / pause &nbsp;·&nbsp; <kbd>R</kbd> reset
+            </p>
+          </div>
+
+          <form class="start-form" id="start-form" novalidate>
+            <label class="field-label" for="player-name">Pilot name (max 12 characters)</label>
+            <input
+              type="text"
+              id="player-name"
+              name="player-name"
+              class="text-input"
+              maxlength="12"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="e.g. CloudFlicker"
+              aria-describedby="player-name-hint" />
+            <p id="player-name-hint" class="field-hint">Leave blank to play as <em>Guest</em>.</p>
+
+            <button type="button" id="btn-start" class="btn btn-primary btn-lg">
+              Start Game
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ---------- END SCREEN ---------- -->
+      <section
+        id="screen-end"
+        class="overlay overlay-end"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="end-title"
+        hidden>
+        <div class="overlay-card">
+          <p class="overlay-kicker">Round Complete</p>
+          <h2 id="end-title" class="overlay-title">Sky Cleared!</h2>
+
+          <div class="result-grid">
+            <div class="result-block">
+              <span class="result-label">Final Score</span>
+              <span class="result-value" id="final-score" aria-live="polite">0</span>
+            </div>
+            <div class="result-block">
+              <span class="result-label">Rank</span>
+              <span class="result-value" id="final-rank" aria-live="polite">—</span>
+            </div>
+          </div>
+
+          <div class="stats-block">
+            <h3 class="stats-heading">Round Stats</h3>
+            <p id="final-stats" class="stats-text">No stats recorded yet.</p>
+          </div>
+
+          <div class="leaderboard-block">
+            <h3 class="leaderboard-heading">Booth Leaderboard</h3>
+            <ol id="leaderboard" class="leaderboard" aria-label="Top scores at this booth">
+              <li class="leaderboard-empty">No scores yet — be the first pilot on the board.</li>
+            </ol>
+          </div>
+
+          <div class="end-actions">
+            <button type="button" id="btn-again" class="btn btn-primary btn-lg">Play Again</button>
+            <button type="button" id="btn-menu" class="btn btn-ghost btn-lg">Back to Menu</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="app-footer" role="contentinfo">
+      <p class="footer-note">
+        Built with <strong>JetBrains Junie</strong> for the Cloud9 × JetBrains Category 3 Event Mini Game.
+      </p>
+      <p class="footer-keys">
+        <kbd>Space</kbd> start / pause &nbsp;·&nbsp; <kbd>R</kbd> reset
+      </p>
+    </footer>
+
+  </div>
+
+  <script src="logic.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

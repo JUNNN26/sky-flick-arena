@@ -1,0 +1,7 @@
+{
+  "id": "openai/gpt-oss-120b",
+  "baseUrl": "https://api.groq.com/openai/v1/chat/completions",
+  "apiType": "OpenAICompletion",
+  "apiKey": "${GROQ_KEY}",
+  "displayName": "GPT-OSS 120B (Groq)"
+}
