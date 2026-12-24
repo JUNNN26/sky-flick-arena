@@ -98,7 +98,7 @@ During the event (2026‑12‑24) Junie hit a network/template error, so we veri
 2. **Logic generation** – The same model produced a first draft of `logic.js`.  
 3. **Capacity error** – FreePi returned a 409 (capacity) for the final iteration, so we switched to Groq’s `gpt‑oss‑120b` model as a fallback.  
 4. **Human review** – All AI‑generated code was manually inspected, refactored for readability, and covered with unit tests.  
-5. **Final polish** – Junie applied linting and static analysis, and we added the README (this file) manually.
+5. **Final polish** – Junie runs failed with a network/template error (see below), so final checks were node --test + headless Chromium.
 
 All assets (cloud sprites, UI icons) are original creations; no Riot Games IP is used.
 

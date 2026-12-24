@@ -32,7 +32,7 @@ Sky Flick Arena is a browser‑based game that lets players flick a ball through
    - On 2026‑12‑24 Junie attempted to run its built‑in template generation but hit a **network/template build error**. The error was logged verbatim and the run was marked as a failure, preserving the truth of the experiment.  
 
 5. **Verification Steps**  
-   - **Node test run:** `node --test` was executed on 12/12, confirming that 12 out of 14 generated tests passed.  
+   - **Node test run:** `node --test` was executed on 12/12, confirming all 12 tests passed.  
    - **Headless Chromium playthrough:** A script launched Chromium in headless mode, performed a full game session, and captured the final score screen.  
 
 ### What AI Accelerated  
@@ -52,8 +52,8 @@ Sky Flick Arena is a browser‑based game that lets players flick a ball through
 
 ### Outcome  
 
-- The final build passed **all 14 tests** and the headless playthrough completed without interruptions, displaying the correct final score.  
-- Development time for the core prototype dropped from an estimated 3 weeks to **2 days**.  
+- The final build passed **all 12 tests** and the headless playthrough completed without interruptions, displaying the correct final score.  
+- The prototype was built and verified in one day (2026-12-24).  
 - The honest logging of Junie’s failure and the subsequent manual fixes reinforced a culture of transparency and reproducibility.  
 
 ### Lessons Learned  
